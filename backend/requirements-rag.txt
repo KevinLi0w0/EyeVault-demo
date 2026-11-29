@@ -1,0 +1,5 @@
+# Optional neural RAG backend (recommended for the final demo)
+# If these are not installed, the API automatically falls back to the
+# dependency-free character n-gram retriever.
+chromadb==1.5.9
+sentence-transformers==3.3.1

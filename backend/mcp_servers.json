@@ -1,0 +1,12 @@
+{
+  "servers": [
+    {
+      "name": "eyevault",
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "app.mcp.eye_server"],
+      "cwd": ".",
+      "env": {}
+    }
+  ]
+}

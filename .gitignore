@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+
+# build
+dist/
+
+# local data
+backend/data/eyevault.db
+backend/data/eyevault.db-*
+backend/data/chroma/
+backend/data/knowledge/uploads/
+backend/.env
+
+# logs / OS / local run state / release artifacts
+*.log
+.run/
+release/
+.DS_Store

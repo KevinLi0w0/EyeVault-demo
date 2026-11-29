@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      text { font-family: "Noto Sans SC", "PingFang SC", Arial, sans-serif; fill: #132A22; }
+      .title { font-size: 17px; font-weight: 700; }
+      .body { font-size: 12px; }
+      .small { font-size: 10px; fill: #5f5a50; }
+      .box { fill: #fffdf8; stroke: #132A22; stroke-width: 1.4; }
+      .soft { fill: #f6f1e7; stroke: #132A22; stroke-width: 1; }
+      .accent { fill: #1f5c45; }
+      .arrow { stroke: #1f5c45; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #c46b4a; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowClay); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f5c45"/>
+    </marker>
+    <marker id="arrowClay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c46b4a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f6f1e7"/>
+  <text x="48" y="48" class="title" font-size="22">EyeVault 系统总体架构</text>
+  <text x="48" y="70" class="small">公开技术栈：React / FastAPI / MediaPipe / Chroma / bge-small-zh / LangChain / DeepSeek</text>
+
+  <!-- Browser -->
+  <rect x="48" y="110" width="300" height="230" rx="4" class="box"/>
+  <text x="68" y="140" class="title">浏览器（本地处理）</text>
+  <rect x="68" y="160" width="260" height="52" rx="3" class="soft"/>
+  <text x="82" y="181" class="body">React + TypeScript + Vite</text>
+  <text x="82" y="199" class="small">Onboarding / 工作台 / 检查单 / 报告 / 档案</text>
+  <rect x="68" y="224" width="260" height="52" rx="3" class="soft"/>
+  <text x="82" y="245" class="body">MediaPipe Tasks Vision</text>
+  <text x="82" y="263" class="small">FaceLandmarker 478 + HandLandmarker 21</text>
+  <rect x="68" y="288" width="260" height="34" rx="3" class="soft"/>
+  <text x="82" y="309" class="small">原始视频帧不上传 · 只发送结构化数值</text>
+
+  <!-- FastAPI -->
+  <rect x="430" y="110" width="330" height="230" rx="4" class="box"/>
+  <text x="450" y="140" class="title">FastAPI 后端</text>
+  <rect x="450" y="160" width="290" height="46" rx="3" class="soft"/>
+  <text x="464" y="180" class="body">Profile / Screening / Training API</text>
+  <text x="464" y="196" class="small">Pydantic v2 请求校验</text>
+  <rect x="450" y="216" width="290" height="46" rx="3" class="soft"/>
+  <text x="464" y="236" class="body">确定性评分 + 规则红旗</text>
+  <text x="464" y="252" class="small">LLM 不得修改 overallRisk / 分数</text>
+  <rect x="450" y="272" width="290" height="50" rx="3" class="soft"/>
+  <text x="464" y="292" class="body">RAG 服务</text>
+  <text x="464" y="308" class="small">Query 构造 → 检索 → 生成 → 引用校验</text>
+
+  <!-- RAG -->
+  <rect x="430" y="400" width="330" height="230" rx="4" class="box"/>
+  <text x="450" y="430" class="title">RAG / AI 编排</text>
+  <rect x="450" y="450" width="290" height="48" rx="3" class="soft"/>
+  <text x="464" y="470" class="body">Chroma 向量库</text>
+  <text x="464" y="486" class="small">bge-small-zh-v1.5 · MMR top-6</text>
+  <rect x="450" y="510" width="290" height="48" rx="3" class="soft"/>
+  <text x="464" y="530" class="body">LangChain 编排层</text>
+  <text x="464" y="546" class="small">ChatPromptTemplate → ChatOpenAI → JSON parser</text>
+  <rect x="450" y="570" width="290" height="42" rx="3" class="soft"/>
+  <text x="464" y="590" class="body">引用校验 + Pydantic 校验</text>
+  <text x="464" y="606" class="small">只保留本次检索中真实存在的 chunkId</text>
+
+  <!-- DeepSeek -->
+  <rect x="840" y="400" width="300" height="150" rx="4" class="box"/>
+  <text x="860" y="430" class="title">DeepSeek 公开 API</text>
+  <text x="860" y="454" class="body">OpenAI-compatible · deepseek-chat</text>
+  <text x="860" y="474" class="small">temperature 0.2 · JSON mode</text>
+  <text x="860" y="494" class="small">只负责解释 / 建议措辞 / 7 天计划</text>
+  <text x="860" y="522" class="small">不诊断、不用药、不手术</text>
+
+  <!-- Data -->
+  <rect x="840" y="110" width="300" height="230" rx="4" class="box"/>
+  <text x="860" y="140" class="title">本地数据与知识库</text>
+  <rect x="860" y="160" width="260" height="52" rx="3" class="soft"/>
+  <text x="874" y="181" class="body">SQLite</text>
+  <text x="874" y="199" class="small">画像 / 检测 / 训练 / 报告 / 计划 / 审计</text>
+  <rect x="860" y="224" width="260" height="52" rx="3" class="soft"/>
+  <text x="874" y="245" class="body">知识库</text>
+  <text x="874" y="263" class="small">12 篇公开资料摘要 + 来源元数据</text>
+  <rect x="860" y="288" width="260" height="34" rx="3" class="soft"/>
+  <text x="874" y="309" class="small">本地演示 · 不收集真实用户健康数据</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M 348 225 L 430 225"/>
+  <path class="dash" d="M 595 340 L 595 400"/>
+  <path class="arrow" d="M 760 505 L 840 475"/>
+  <path class="arrow" d="M 760 170 L 840 170"/>
+  <path class="arrow" d="M 760 185 L 840 270"/>
+  <path class="dash" d="M 840 250 L 760 250"/>
+
+  <text x="356" y="216" class="small">/api/*（JSON）</text>
+  <text x="606" y="374" class="small">结构化指标</text>
+  <text x="770" y="492" class="small">prompt / JSON</text>
+  <text x="770" y="160" class="small">读写记录</text>
+  <text x="770" y="282" class="small">chunk + metadata</text>
+
+  <text x="48" y="690" class="small">说明：DeepSeek 是 LLM，Chroma 是向量数据库，LangChain 是编排层；三者职责不同，可独立替换。</text>
+</svg>
