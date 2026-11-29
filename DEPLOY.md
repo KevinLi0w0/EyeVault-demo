@@ -19,7 +19,15 @@ npm --version
 ```
 
 > `start.sh` 依赖 `lsof` 检查端口；macOS 自带，Linux 通常已安装。
-> Windows 原生 PowerShell 没有 bash/lsof，建议使用 WSL2 或 Git Bash。
+> Windows 直接用仓库内的 `start.ps1 / stop.ps1 / status.ps1`（原生 PowerShell 版，参数与 `start.sh` 对应）：
+>
+> ```powershell
+> .\start.ps1 -Full
+> .\status.ps1
+> .\stop.ps1
+> ```
+>
+> 也仍可用 WSL2 或 Git Bash 运行 `start.sh`（Git Bash 需自行安装 `lsof`）。
 
 ## 2. 解压并启动
 

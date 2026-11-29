@@ -166,6 +166,28 @@ BACKEND_PORT=8010 FRONTEND_PORT=5180 ./start.sh
 > 后端需要 **Python 3.10+**（Agent/MCP 依赖）；`start.sh` 会优先用 `uv` 创建 3.11 venv。
 > 不填 `DEEPSEEK_API_KEY` 也能启动，后端会自动使用 mock 报告；真实 RAG/DeepSeek/Agent 模式需要 key。
 
+### 3.0.1 Windows 原生 PowerShell（等价脚本）
+
+`start.sh` 依赖 bash / `lsof`，Windows 上直接用同功能的 PowerShell 脚本，参数一一对应：
+
+```powershell
+cd EyeVault-demo
+.\start.ps1              # 开发模式（Vite dev）
+.\start.ps1 -Full        # 安装 Chroma + sentence-transformers + LangChain
+.\start.ps1 -Prod        # 构建生产包 + vite preview
+.\start.ps1 -Restart     # 停止后重启
+.\start.ps1 -Open        # 启动后打开浏览器
+.\start.ps1 -BackendPort 8010 -FrontendPort 5180
+.\stop.ps1               # 停止（连带 vite 子进程）
+.\status.ps1             # 进程 + 健康状态
+```
+
+> 脚本以 UTF-8 BOM 保存，Windows PowerShell 5.1 与 PowerShell 7 均可直接执行；
+> 若被执行策略拦截：`powershell -ExecutionPolicy Bypass -File .\start.ps1`。
+> 安装 `-Full` 依赖时 pip 可能把 `pydantic` 升级到 2.14，导致 `mcp` 导入失败
+> （`cannot import name 'eval_type_backport'`），执行
+> `backend\.venv\Scripts\python.exe -m pip install pydantic==2.10.4` 回退即可。
+
 ### 3.1 手动启动后端
 
 ```bash
